@@ -80,6 +80,7 @@
         }
 
         function jump() {
+            console.log('jump');
             if (!isJumping) {
                 isAscending = true;
                 isJumping = true;
@@ -94,8 +95,8 @@
         // Start the game loop
         gameLoop();
 
-        // Add keyboard support for spacebar
         document.addEventListener('keydown', function(event) {
+          if (event.repeat) return;
           if (event.code === 'Space') {
             jump();
           }
