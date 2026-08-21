@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Jumping Game</title>
+    <style>
+        .game-container {
+            width: 800px;
+            height: 400px;
+            margin: 0 auto;
+            position: relative;
+            border: 2px solid black;
+            overflow: hidden;
+        }
+        
+        #character {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            position: absolute;
+            bottom: 0;
+            left: 50px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div id="character"></div>
+    </div>
+    <div class="controls">
+      <span>Press the space bar to jump</span>
+    </div>
+
+    <script>
+        const character = document.getElementById('character');
+        let isJumping = false;
+        let isAscending = true;
+        let position = 0;
+        const gravity = 0.9;
+        let velocity = 0;
+        const jumpForce = 10;
+        const ground = 0;
+        const maxJump = 150;
+
+        function gameLoop() {
+            if (isJumping) {
+                // Apply gravity
+                if (isAscending) {
+                  isAscending = position < maxJump;
+                } else {
+                  velocity -= gravity;
+                }
+                position += velocity;
+
+                // Check if character has landed
+                if (position <= ground) {
+                    position = ground;
+                    isJumping = false;
+                    velocity = 0;
+                }
+
+                // Update character position
+                character.style.bottom = position + 'px';
+            }
+
+            // Continue the game loop
+            requestAnimationFrame(gameLoop);
+        }
+
+        function jump() {
+            if (!isJumping) {
+                isAscending = true;
+                isJumping = true;
+                velocity = jumpForce;
+            }
+        }
+
+        function descend() {
+          isAscending = false;
+        }
+
+        // Start the game loop
+        gameLoop();
+
+        // Add keyboard support for spacebar
+        document.addEventListener('keydown', function(event) {
+          if (event.code === 'Space') {
+            jump();
+          }
+        });
+        
+        // stop upward momentum
+        document.addEventListener('keyup', function(event) {
+          if (event.code === 'Space') {
+            descend();
+          }
+        });
+    </script>
+</body>
+</html>
+
